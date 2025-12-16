@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chat Log</h1>
+    <div>
+        <input type="text" id="chat" placeholder="masukkan pesan">
+        <button id="sendBtn">send</button>
+        <button id="clearBtn">clear</button>
+    </div>  
+    <div>
+        <div id="chatBox" style="border:1px solid #000; height:300px; width:400px;"></div>
+    </div>
+    <script>
+        let chatBox = document.getElementById('chat');
+        let sendBtn = document.getElementById('sendBtn');
+        let clearBtn = document.getElementById('clearBtn');
+        let chatLog = [];
+        function render(){
+            let chatBoxDiv = document.getElementById('chatBox');
+            chatBoxDiv.innerHTML = '';
+            chatLog.forEach(msg => {
+                let msgDiv = document.createElement('div');
+                msgDiv.textContent = msg;
+                chatBoxDiv.appendChild(msgDiv);
+            });
+        }
+        function addMessage(){
+            let msg = chatBox.value.trim();
+            if(msg){
+                chatLog.push(msg);
+                if(chatLog.length > 15){
+                    chatLog.shift();
+                }
+                savechat();
+                render();
+                chatBox.value = '';
+            }
+        }
+        sendBtn.addEventListener('click', addMessage);
+        clearBtn.addEventListener('click', ()=>{
+            chatLog = [];
+            savechat();
+            render();
+        });
+        if(msgLog.length == 15){
+            msgLog.shift();
+        }
+    </script>
+</body>
+</html>

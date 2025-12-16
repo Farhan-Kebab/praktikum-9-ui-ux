@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        form {
+            max-width: 300px;
+            margin: auto;
+        }
+        .group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .group {
+            margin-bottom: 15px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+    <script src="otentikasi.js"></script>
+</head>
+<body>
+    <h1>Login</h1>
+    <form id="login">
+        <div class="group">
+            <label for="username">username:</label>
+            <input type="text" id="user" name="username" placeholder="nama akun anda" required>
+            <div id="userError"></div>
+        </div>
+        <div class="group">
+            <label for="password">password: </label>
+            <input type="password" id="pw" name="password" placeholder="masukkan password anda" required>
+            <div id="pwError"></div>
+        </div>
+        <button type="submit">login</button>
+    </form>
+</body>
+</html>
